@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oi princesa</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffe6f2;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      color: #ff3399;
+      margin-bottom: 20px;
+    }
+    .seta {
+      font-size: 50px;
+      color: #ff66b2;
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    button {
+      background-color: #ff66b2;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Oi princesa rs, clica aqui</h1>
+  <div class="seta">⬇️</div>
+  <button onclick="irParaPagina2()">Clique aqui</button>
+
+  <script>
+    function irParaPagina2() {
+      window.location.href = "pagina2.html";
+    }
+  </script>
+</body>
+</html>

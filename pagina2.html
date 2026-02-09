@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página 2 - Hackeando</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      color: limegreen;
+      font-family: monospace;
+      text-align: center;
+      overflow: hidden;
+    }
+    #texto {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    #barra {
+      width: 80%;
+      height: 20px;
+      background: #333;
+      border: 1px solid limegreen;
+      margin-top: 20px;
+    }
+    #progresso {
+      width: 0%;
+      height: 100%;
+      background: limegreen;
+      transition: width 0.3s;
+    }
+    #flash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: red;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="texto">Hackeando sistema...</div>
+  <div id="barra"><div id="progresso"></div></div>
+  <div id="flash"></div>
+
+  <!-- som de alarme -->
+  <audio id="som" src="alarme.mp3"></audio>
+
+  <script>
+    let progresso = document.getElementById("progresso");
+    let texto = document.getElementById("texto");
+    let som = document.getElementById("som");
+    let flash = document.getElementById("flash");
+    let valor = 0;
+
+    // mensagens simuladas
+    let mensagens = [
+      "Carregando contatos...",
+      "Carregando arquivos confidenciais...",
+      "Carregando softwares...",
+      "Carregando senhas...",
+      "Carregando histórico de navegação...",
+      "Carregando fotos pessoais...",
+      "Carregando dados bancários..."
+    ];
+
+    // toca o som logo que a página abre
+    som.play();
+
+    let intervalo = setInterval(() => {
+      valor += 14; // aumenta mais rápido
+      progresso.style.width = valor + "%";
+
+      // muda o texto conforme avança
+      if (valor < 100) {
+        let index = Math.floor(Math.random() * mensagens.length);
+        texto.innerText = mensagens[index];
+      }
+
+      if (valor >= 100) {
+        clearInterval(intervalo);
+        texto.innerText = "ACESSO CONCEDIDO!";
+        
+        // flash vermelho rápido
+        flash.style.opacity = 1;
+        setTimeout(() => {
+          flash.style.opacity = 0;
+          window.location.href = "pagina3.html";
+        }, 1000);
+      }
+    }, 700);
+  </script>
+</body>
+</html>
